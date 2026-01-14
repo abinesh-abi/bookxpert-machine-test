@@ -1,4 +1,6 @@
 'use client'
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 type FormData = {
@@ -9,22 +11,45 @@ type FormData = {
 
 export default function page() {
 
+    const route = useRouter()
+    const user = localStorage.getItem('user')
+
+    const validUser: FormData = {
+        username: 'superuser',
+        password: 'Test@123',
+    }
+
+    useEffect(() => {
+        if (user) {
+            route.push('/')
+        }
+    }, [user])
+
     const {
         register,
         handleSubmit,
         formState: { errors, isSubmitting },
     } = useForm<FormData>({
         mode: "onChange",
-        defaultValues: { username: "", password: "" },
+        defaultValues: { username: validUser.username, password: validUser.password },
     });
 
+    const [error, setError] = useState<string | null>(null)
 
     const onSubmit = (data: FormData) => {
-        // replace with real submit logic
-        console.log("Submitted:", data);
+        const { username, password } = data
+        if (username !== validUser.username || password !== validUser.password) {
+            return setError('Enter Valid Username and Password')
+        }
+        const user = JSON.stringify(data)
+        localStorage.setItem('user', user)
+        route.push('/')
     };
 
 
+    if (user) {
+        return <></>
+    }
 
     return (
         <div className="min-h-screen bg-gray-100 py-6 flex flex-col justify-center sm:py-12">
@@ -38,8 +63,8 @@ export default function page() {
                         <div>
                             <h1 className="text-2xl font-semibold">Login</h1>
                         </div>
-                        <div className="divide-y divide-gray-200">
-                            <form action="">
+                        <div className="divide-y divide-gray-200 ">
+                            <form onSubmit={handleSubmit(onSubmit)}>
 
                                 <div className="py-8 text-base leading-6 space-y-4 text-gray-700 sm:text-lg sm:leading-7">
                                     <div className="relative">
@@ -57,6 +82,7 @@ export default function page() {
                                                     value: /^[a-zA-Z0-9_]+$/,
                                                     message: "Only letters, numbers, and underscores allowed",
                                                 },
+                                                onChange: () => setError(null)
                                             })}
                                         />
                                         <label htmlFor="username" className="absolute left-0 -top-3.5 text-gray-600 text-sm peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-440 peer-placeholder-shown:top-2 transition-all peer-focus:-top-3.5 peer-focus:text-gray-600 peer-focus:text-sm">Username</label>
@@ -76,11 +102,18 @@ export default function page() {
                                                     value: /(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]/,
                                                     message: "Must contain at least one letter and one number",
                                                 },
+                                                onChange: () => setError(null)
                                             })}
                                         />
                                         <label htmlFor="password" className="absolute left-0 -top-3.5 text-gray-600 text-sm peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-440 peer-placeholder-shown:top-2 transition-all peer-focus:-top-3.5 peer-focus:text-gray-600 peer-focus:text-sm">Password</label>
                                         {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
                                     </div>
+                                    {
+                                        error &&
+                                        <div className="px-4 py-1 text-red-800 border-2 border-red-400 bg-red-100 rounded text-xs">
+                                            <p>{error}</p >
+                                        </div>
+                                    }
                                     <div className="relative">
                                         <button className="bg-cyan-500 text-white rounded-md px-2 py-1">Submit</button>
                                     </div>
