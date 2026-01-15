@@ -21,7 +21,7 @@ export default function PaginationTable({ columns, data, addNewData, fetchData, 
             setIsMounded(true);
             return;
         } else {
-            let query = updateQueryParam('', '_page', page)
+            let query = updateQueryParam(previousQuery || '', '_page', page)
             query = updateQueryParam(query, 'search', search)
             // if (filterStatus.columnAccessor) query = updateQueryParam(query, 'filter_field', filterStatus?.columnAccessor)
             // if (filterStatus.columnAccessor) query = updateQueryParam(query, 'filter_order', filterStatus.direction == 'asc' ? '1' : '-1')
@@ -42,8 +42,8 @@ export default function PaginationTable({ columns, data, addNewData, fetchData, 
 
         if (value) {
             query = updateQueryParam(query, name, value)
-        }else{
-            
+        } else {
+
             query = deleteQueryParam(query, name)
         }
 
@@ -56,7 +56,7 @@ export default function PaginationTable({ columns, data, addNewData, fetchData, 
 
         fetchData(query)
 
-        if(name==='gender'){
+        if (name === 'gender') {
             setFilterGender(value)
         } else setFilterStatus(value)
     }

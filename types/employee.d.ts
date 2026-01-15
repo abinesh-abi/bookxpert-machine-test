@@ -8,3 +8,13 @@ export type Employee = {
   state: string;
   active: "true" | "false";
 };
+
+export type EmployeeForm = {
+  employeeId: string;
+  fullName: string;
+  gender: string;
+  dob: string;
+  state: string;
+  active: "true" | "false";
+  profileImage?: string;
+};

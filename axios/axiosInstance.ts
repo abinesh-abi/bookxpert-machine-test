@@ -15,7 +15,19 @@ export async function getEmployees(query: string) {
     throw error;
   }
 }
-export async function postEmployees(query: string, body: Record<string, any>) {
+
+export async function retrieveEmployees(id: string, query: string = "") {
+  try {
+    const response = await axiosInstance.get(`/employees/${id}/${query}`);
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+export async function postEmployees(
+  body: Record<string, any>,
+  query: string = ""
+) {
   try {
     const response = await axiosInstance.post(`/employees/${query}`, body);
     return response.data;
@@ -25,14 +37,23 @@ export async function postEmployees(query: string, body: Record<string, any>) {
 }
 export async function patchEmployees(
   id: string | Number,
-  query: string,
-  body: Record<string, any>
+  body: Record<string, any>,
+  query: string = ""
 ) {
   try {
     const response = await axiosInstance.patch(
       `/employees/${id}/${query}`,
       body
     );
+    return response.data;
+  } catch (error) {
+    throw error;
+  }
+}
+
+export async function deleteEmployee(id: string | number) {
+  try {
+    const response = await axiosInstance.delete(`/employees/${id}`);
     return response.data;
   } catch (error) {
     throw error;
