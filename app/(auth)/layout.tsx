@@ -7,6 +7,7 @@ import { PropsWithChildren, useEffect, useState } from "react";
 export default function layout({ children }: PropsWithChildren) {
     const route = useRouter()
     const [isMounted, setIsMounted] = useState(false)
+    const [isUserLoading, setIsUserLoading] = useState(true)
     useEffect(() => {
         if (!isMounted) {
             setIsMounted(true)
@@ -16,23 +17,29 @@ export default function layout({ children }: PropsWithChildren) {
             const user = localStorage && localStorage?.getItem('user')
             if (!user) {
                 route.push('/login')
+            } else {
+                setIsUserLoading(false)
             }
         }
 
     }, [isMounted])
-    if (!isMounted) return <></>
     return (
         <div className="flex h-screen bg-gray-100">
-
-            <Sidebar />
-            {/* <!-- Main content --> */}
-            {/* <div className="flex flex-col flex-1 overflow-y-auto"> */}
-            <div className="flex flex-col flex-1">
-                <Header />
-                <div className="p-4 w-full h-full overflow-y-auto">
-                    {children}
-                </div>
-            </div>
+            {
+                isUserLoading ? <div></div>
+                    :
+                    <>
+                        <Sidebar />
+                        {/* <!-- Main content --> */}
+                        {/* <div className="flex flex-col flex-1 overflow-y-auto"> */}
+                        <div className="flex flex-col flex-1">
+                            <Header />
+                            <div className="p-4 w-full h-full overflow-y-auto">
+                                {children}
+                            </div>
+                        </div>
+                    </>
+            }
         </div>
     )
 }
