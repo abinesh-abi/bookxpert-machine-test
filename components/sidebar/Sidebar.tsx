@@ -19,7 +19,7 @@ export default function Sidebar() {
                         </Link>
                         <Link href="/employees" className="flex items-center px-4 py-2 mt-2 text-gray-100 hover:bg-gray-700">
                             <FaUsers className="h-6 w-6 mr-2" />
-                            Messages
+                            Employees
                         </Link>
                     </nav>
                 </div>
