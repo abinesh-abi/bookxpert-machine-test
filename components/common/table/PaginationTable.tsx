@@ -6,8 +6,8 @@ import { ChangeEvent, useEffect, useState } from 'react'
 import { BiPlus } from 'react-icons/bi'
 import { IoSearch } from 'react-icons/io5'
 
-export default function PaginationTable({ columns, data, addNewData, fetchData, previousQuery }: PaginationTableType) {
-    const [page, setPage] = useState(1)
+export default function PaginationTable({ columns, data, addNewData, fetchData, previousQuery, disablePagination, disableSearchAndFilter }: PaginationTableType) {
+    const [page, setPage] = useState(disablePagination ? 0 : 1)
     /**search */
     const [search, setSearch] = useState<string>('');
     const [isMounded, setIsMounded] = useState(false)
@@ -66,28 +66,33 @@ export default function PaginationTable({ columns, data, addNewData, fetchData, 
         <>
             <div className='flex justify-between'>
                 <div className='flex gap-2 items-center'>
-                    <input type="text"
-                        className=" w-auto rounded h-9 px-2 border-2 "
-                        placeholder={'Search here'}
-                        value={search}
-                        onChange={(e) => {
-                            setSearch(e.target.value)
-                            let query = updateQueryParam(previousQuery || '', 'fullName', e.target.value)
-                            query = updateQueryParam(query, '_page', 1)
-                            // query = updateQueryParam(query, 'pagesize', pageSize)
-                            fetchData(query)
-                        }} />
+                    {
+                        !disableSearchAndFilter &&
+                        <>
+                            <input type="text"
+                                className=" w-auto rounded h-9 px-2 border-2 "
+                                placeholder={'Search here'}
+                                value={search}
+                                onChange={(e) => {
+                                    setSearch(e.target.value)
+                                    let query = updateQueryParam(previousQuery || '', 'fullName', e.target.value)
+                                    query = updateQueryParam(query, '_page', 1)
+                                    // query = updateQueryParam(query, 'pagesize', pageSize)
+                                    fetchData(query)
+                                }} />
 
-                    <select name='gender' value={filterGender} onChange={handleFilter}>
-                        <option value={''} >All gender</option>
-                        <option value="Male">Male</option>
-                        <option value="Female">Female</option>
-                    </select>
-                    <select name='active' value={filterStatus} onChange={handleFilter}>
-                        <option value={''}>All Status</option>
-                        <option value="true">Active</option>
-                        <option value="false">Inactive</option>
-                    </select>
+                            <select name='gender' value={filterGender} onChange={handleFilter}>
+                                <option value={''} >All gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                            <select name='active' value={filterStatus} onChange={handleFilter}>
+                                <option value={''}>All Status</option>
+                                <option value="true">Active</option>
+                                <option value="false">Inactive</option>
+                            </select>
+                        </>
+                    }
                 </div>
 
                 {

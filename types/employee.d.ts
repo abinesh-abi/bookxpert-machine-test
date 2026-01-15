@@ -18,3 +18,10 @@ export type EmployeeForm = {
   active: "true" | "false";
   profileImage?: string;
 };
+
+export type Dashboard = {
+  totalEmployees: number;
+  activeEmployees: number;
+  inactiveEmployees: number;
+  first10Employees: Employee[];
+};

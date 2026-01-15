@@ -14,6 +14,7 @@ import { TbTrash } from 'react-icons/tb'
 export default function page() {
   const route = useRouter()
   const [deleteToggle, setDeleteToggle] = useState<string | number | null>(null)
+  const [nextUserCreateIndex, setNextUserCreateIndex] = useState<number | null>(null)
 
   const [data, setData] = useState<PaginatedApiResponse<Employee>>({
     data: [],
@@ -48,9 +49,12 @@ export default function page() {
 
   async function fetchData(query: string = previousQuery) {
     try {
-      const response = await getEmployees(query)
+      const response: PaginatedApiResponse<Employee> = await getEmployees(query)
       setPreviousQuery(query)
       setData(response)
+      if (!nextUserCreateIndex) {
+        setNextUserCreateIndex(++response.items )
+      }
     } catch (error) {
       alert('Something went wrong')
     }
@@ -67,7 +71,7 @@ export default function page() {
           previousQuery={previousQuery}
           addNewData={{
             addNewFunction() {
-              route.push('/employees/form/' + (data.items + 1))
+              route.push('/employees/form/' + nextUserCreateIndex)
             },
           }}
         />

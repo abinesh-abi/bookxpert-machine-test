@@ -9,6 +9,8 @@ export type PaginationTableType = {
     addNewFunction: () => any;
   };
   previousQuery?: string;
+  disablePagination?: boolean;
+  disableSearchAndFilter?: boolean;
 };
 export type PaginatedApiResponse<T> = {
   first: number;
