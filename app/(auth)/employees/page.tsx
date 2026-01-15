@@ -36,7 +36,12 @@ export default function page() {
     { accessor: 'gender', title: 'Gender' },
     { accessor: 'dob', title: 'Date of Birth' },
     { accessor: 'state', title: 'State' },
-    { accessor: 'active', title: 'Active', render: (row) => (row.active === 'true' ? 'Yes' : 'No') },
+    {
+      accessor: 'active', title: 'Active', render: (row) => (row.active === 'true' ?
+        <span className='py-0.5 px-3 bg-green-100 text-green-600 rounded-xl'>Active</span> :
+        <span className='py-0.5 px-3 bg-gray-100 text-gray-600 rounded-xl'>inactive</span>
+      )
+    },
     {
       accessor: 'action', title: 'Action', render: (row) => {
         return <div className='flex gap-1'>
