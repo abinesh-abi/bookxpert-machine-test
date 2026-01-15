@@ -1,4 +1,5 @@
 'use client'
+import FullLoading from "@/components/common/loading/FullLoading";
 import Header from "@/components/header/Header";
 import Sidebar from "@/components/sidebar/Sidebar";
 import { useRouter } from "next/navigation";
@@ -26,7 +27,7 @@ export default function layout({ children }: PropsWithChildren) {
     return (
         <div className="flex h-screen bg-gray-100">
             {
-                isUserLoading ? <div></div>
+                isUserLoading ? <FullLoading />
                     :
                     <>
                         <Sidebar />
