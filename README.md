@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BookXpert Machine Test Project
+
+Welcome to the BookXpert machine test project! This project is a web application built using React and Next.js, designed to manage user authentication and employee data.
+
+## Table of Contents
+
+- [Features](#features)
+- [Technologies Used](#technologies-used)
+- [Getting Started](#getting-started)
+  - [Installation](#installation)
+  - [Scripts](#scripts)
+- [Pages](#pages)
+
+## Features
+
+- User authentication and login page.
+- Dashboard to view user data.
+- Employee management page.
+
+## Technologies Used
+
+- **React**: JavaScript library for building user interfaces.
+- **Next.js**: React framework for server-rendered applications and static sites.
+- **JSON-Server**: A simple way to set up a REST API using a JSON file.
+- **Mantine UI**: A React component library that provides a set of customizable and accessible components.
+- **Mantine Table**: A powerful table component for displaying data.
 
 ## Getting Started
 
-First, run the development server:
+### Installation
+
+To get started with the project, clone the repository and install the necessary dependencies:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd <repository-directory>
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Scripts
+This project includes several scripts to streamline development and deployment. Here’s how to use them:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Command                | Description                                      |
+|-----------------------|--------------------------------------------------|
+| `npm run dev`         | Starts the development server using Next.js.    |
+| `npm run build`       | Builds the application for production.           |
+| `npm run server`      | Runs a JSON server watching `db.json` on port 3001. |
+| `npm run dev:all`     | Starts the JSON server and the Next.js development server simultaneously. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Pages
+- **Login Page**: Accessible at `/login` - users can log in to the application.
+- **Dashboard**: Located at `/` - provides an overview of user data.
+- **Employees**: Available at `/employees` - allows management of employee details.
 
-## Learn More
+## Usage
+Once the server is running, you can access the application via your web browser at `http://localhost:3000`. The JSON server will be available at `http://localhost:3001`.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
