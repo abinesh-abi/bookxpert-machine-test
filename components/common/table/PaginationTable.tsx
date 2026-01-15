@@ -3,10 +3,11 @@ import { PaginationTableType } from '@/types/table'
 import { deleteQueryParam, updateQueryParam } from '@/utils/utils'
 import { DataTable } from 'mantine-datatable'
 import { ChangeEvent, useEffect, useState } from 'react'
-import { BiPlus } from 'react-icons/bi'
+import { CSVLink } from 'react-csv'
+import { BiPlus, BiPrinter } from 'react-icons/bi'
 import { IoSearch } from 'react-icons/io5'
 
-export default function PaginationTable({ columns, data, addNewData, fetchData, previousQuery, disablePagination, disableSearchAndFilter }: PaginationTableType) {
+export default function PaginationTable({ columns, data, addNewData, fetchData, previousQuery, disablePagination, disableSearchAndFilter, showPrintButton }: PaginationTableType<any>) {
     const [page, setPage] = useState(disablePagination ? 0 : 1)
     /**search */
     const [search, setSearch] = useState<string>('');
@@ -70,7 +71,7 @@ export default function PaginationTable({ columns, data, addNewData, fetchData, 
                         !disableSearchAndFilter &&
                         <>
                             <input type="text"
-                                className=" w-auto rounded h-9 px-2 border-2 "
+                                className=" w-auto rounded h-9 px-2 border-2 border-gray-300"
                                 placeholder={'Search here'}
                                 value={search}
                                 onChange={(e) => {
@@ -95,22 +96,30 @@ export default function PaginationTable({ columns, data, addNewData, fetchData, 
                     }
                 </div>
 
-                {
-                    // (addNewData && handlePermissionCheck()) &&
-                    addNewData &&
-                    <button className="px-4 py-3 rounded-md text-white font-bold bg-blue-700"
-                        onClick={() => {
-                            addNewData.addNewFunction()
-                        }}
-                    >
+                <div className='flex gap-3 items-center'>
+                    {
+                        showPrintButton &&
+                        <CSVLink data={data.data || []} filename={"data.csv"} className='bg-green-600 text-white p-2 rounded-lg'>
+                            <BiPrinter className='' size={30} />
+                        </CSVLink>
+                    }
 
-                        <div className='flex gap-1'>
-                            <BiPlus size={30} />{addNewData.addNewText || "Add New"}
-                        </div>
+                    {
+                        // (addNewData && handlePermissionCheck()) &&
+                        addNewData &&
+                        <button className="px-4 py-2 rounded-md text-white font-bold bg-blue-700"
+                            onClick={() => {
+                                addNewData.addNewFunction()
+                            }}
+                        >
 
+                            <div className='flex gap-1 items-center'>
+                                <BiPlus size={30} />{addNewData.addNewText || "Add New"}
+                            </div>
 
-                    </button>
-                }
+                        </button>
+                    }
+                </div>
             </div>
             <DataTable
                 withTableBorder

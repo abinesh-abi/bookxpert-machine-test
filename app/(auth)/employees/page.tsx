@@ -10,6 +10,7 @@ import { useRouter } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 import { BiEdit, BiPrinter } from 'react-icons/bi'
 import { TbTrash } from 'react-icons/tb'
+import { CSVLink } from 'react-csv';
 
 export default function page() {
   const route = useRouter()
@@ -41,7 +42,9 @@ export default function page() {
         return <div className='flex gap-1'>
           <BiEdit className='text-blue-500' size={20} onClick={() => route.push('/employees/form/' + row.id)} />
           <TbTrash className='text-red-500' size={20} onClick={() => setDeleteToggle(row.id)} />
-          <BiPrinter className='text-green-500' size={20} onClick={() => route.push('/employees/form/' + row.id)} />
+          <CSVLink data={[row]} filename={"data.csv"}>
+            <BiPrinter className='text-green-500' size={20} />
+          </CSVLink>
         </div>
       }
     }
@@ -53,7 +56,7 @@ export default function page() {
       setPreviousQuery(query)
       setData(response)
       if (!nextUserCreateIndex) {
-        setNextUserCreateIndex(++response.items )
+        setNextUserCreateIndex(++response.items)
       }
     } catch (error) {
       alert('Something went wrong')
@@ -74,6 +77,7 @@ export default function page() {
               route.push('/employees/form/' + nextUserCreateIndex)
             },
           }}
+          showPrintButton
         />
       </div>
       {

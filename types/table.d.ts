@@ -1,7 +1,7 @@
 import { DataTableColumn } from "mantine-datatable";
 
-export type PaginationTableType = {
-  data: PaginatedApiResponse;
+export type PaginationTableType<T> = {
+  data: Partial<PaginatedApiResponse<T>>;
   columns: DataTableColumn<any>[];
   fetchData: (query: string) => void;
   addNewData?: {
@@ -11,6 +11,7 @@ export type PaginationTableType = {
   previousQuery?: string;
   disablePagination?: boolean;
   disableSearchAndFilter?: boolean;
+  showPrintButton?: boolean;
 };
 export type PaginatedApiResponse<T> = {
   first: number;

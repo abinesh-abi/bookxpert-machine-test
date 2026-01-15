@@ -7,7 +7,7 @@ import { Dashboard, Employee } from "@/types/employee"
 import { DataTableColumn } from "mantine-datatable"
 import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
-import { FaUsers } from "react-icons/fa6"
+import { FaUserCheck, FaUsers, FaUserXmark } from "react-icons/fa6"
 
 
 export default function page() {
@@ -48,15 +48,15 @@ export default function page() {
             icon={<FaUsers className="text-6xl" />}
           />
           <DashboardCard
-            name="Total Employees"
-            value={data?.totalEmployees || 0}
-            icon={<FaUsers className="text-6xl" />}
+            name="Active Employees"
+            value={data?.activeEmployees || 0}
+            icon={<FaUserCheck className="text-6xl" />}
             bgColorTailwind="bg-blue-500"
           />
           <DashboardCard
-            name="Total Employees"
-            value={data?.totalEmployees || 0}
-            icon={<FaUsers className="text-6xl" />}
+            name="Inactive Employees"
+            value={data?.inactiveEmployees || 0}
+            icon={<FaUserXmark className="text-6xl" />}
             bgColorTailwind="bg-violet-500"
           />
 
@@ -65,12 +65,12 @@ export default function page() {
           <div className="flex justify-end my-4">
             <button
               className="rounded py-2 px-4 bg-blue-600 text-white"
-              onClick={()=>route.push('/employees/')}
+              onClick={() => route.push('/employees/')}
             >View All</button>
           </div>
           <PaginationTable
             data={{
-              data: data?.first10Employees,
+              data: data?.first10Employees || [],
             }}
             columns={columns}
             fetchData={fetchData}
