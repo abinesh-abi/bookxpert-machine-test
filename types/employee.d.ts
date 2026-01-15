@@ -6,5 +6,5 @@ export type Employee = {
   gender: string;
   dob: string;
   state: string;
-  active: true;
+  active: "true" | "false";
 };
